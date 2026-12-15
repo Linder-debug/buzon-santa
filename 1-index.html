@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzón de Santa · Escribe tu carta al Polo Norte</title>
+<meta name="description" content="El Buzón de Santa: escribe tu carta, séllala con magia y déjala volar al Polo Norte. Un rincón navideño en internet.">
+<meta name="theme-color" content="#0a1430">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Buzón de Santa">
+<meta property="og:description" content="Escribe tu carta a Santa, séllala con magia y déjala volar al Polo Norte.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --night:#070f26;
+    --night-2:#12224a;
+    --snow:#f7fbff;
+    --paper:#fffdf7;
+    --red:#c8102e;
+    --red-dark:#9c0c23;
+    --gold:#f2c14e;
+    --gold-soft:#f7d98a;
+    --pine:#0f3d2e;
+    --ink:#1b2432;
+    --muted:#5b6472;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--snow);
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #1d3a6b 0%, transparent 60%),
+      radial-gradient(900px 500px at 85% 0%, #3a1c3f 0%, transparent 55%),
+      linear-gradient(180deg, var(--night) 0%, #0b1733 45%, #0a1a33 100%);
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .aurora{
+    position:fixed;inset:auto 0 -20% 0;height:60vh;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(50% 60% at 30% 100%, rgba(15,61,46,.55) 0%, transparent 70%),
+      radial-gradient(40% 55% at 75% 100%, rgba(200,16,46,.28) 0%, transparent 70%);
+    filter:blur(30px);
+  }
+  .wrap{position:relative;z-index:1}
+  .hero{
+    min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:5rem 1.25rem 3rem;gap:1.1rem;
+  }
+  .eyebrow{
+    margin:0;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold-soft);font-weight:600;
+  }
+  h1{
+    margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;
+    font-size:clamp(2.9rem,9vw,6rem);line-height:1;letter-spacing:-.02em;
+    text-shadow:0 6px 40px rgba(242,193,78,.18);
+  }
+  h1 span{
+    color:var(--gold);display:inline-block;
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .lede{max-width:34rem;margin:.4rem 0 0;font-size:1.06rem;line-height:1.65;color:#c9d6ea}
+  .cta{
+    margin-top:1rem;display:inline-block;text-decoration:none;
+    background:linear-gradient(180deg,var(--red),var(--red-dark));
+    color:#fff;font-weight:700;font-size:1rem;padding:.95rem 2.1rem;border-radius:999px;
+    border:1px solid rgba(242,193,78,.55);
+    box-shadow:0 10px 30px rgba(200,16,46,.35), inset 0 1px 0 rgba(255,255,255,.2);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .cta:hover,.cta:focus-visible{transform:translateY(-2px);box-shadow:0 16px 38px rgba(200,16,46,.45)}
+  main{max-width:1080px;margin:0 auto;padding:0 1.25rem 4rem}
+  .card-wrap{max-width:640px;margin:0 auto}
+  .panel{
+    background:var(--paper);color:var(--ink);border-radius:20px;padding:2rem 1.75rem;
+    border:1px solid rgba(242,193,78,.45);
+    box-shadow:0 30px 70px rgba(0,0,0,.45), inset 0 1px 0 #fff;
+  }
+  .panel h2{
+    margin:0 0 .35rem;font-family:Georgia,serif;font-size:1.6rem;color:var(--pine);
+  }
+  .panel .sub{margin:0 0 1.5rem;color:var(--muted);font-size:.94rem;line-height:1.5}
+  label{
+    display:block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
+    font-weight:700;color:var(--pine);margin:1.1rem 0 .45rem;
+  }
+  input,textarea{
+    width:100%;font:inherit;font-size:1rem;color:var(--ink);
+    background:#fff;border:1px solid #ded7c6;border-radius:12px;padding:.85rem .95rem;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input::placeholder,textarea::placeholder{color:#a9a294}
+  input:focus,textarea:focus{
+    outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,193,78,.25);
+  }
+  textarea{resize:vertical;min-height:130px;line-height:1.55}
+  .count{display:block;text-align:right;font-size:.78rem;color:var(--muted);margin-top:.35rem}
+  button[type=submit]{
+    width:100%;margin-top:1.4rem;font:inherit;font-weight:700;font-size:1.02rem;color:#fff;
+    background:linear-gradient(180deg,var(--red),var(--red-dark));border:none;border-radius:999px;
+    padding:1rem 1.5rem;cursor:pointer;
+    box-shadow:0 12px 26px rgba(200,16,46,.28);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  button[type=submit]:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(200,16,46,.36)}
+  button[type=submit]:active{transform:translateY(0)}
+  .fine{margin:1rem 0 0;font-size:.8rem;color:var(--muted);text-align:center;line-height:1.5}
+  .sent{text-align:center}
+  .seal{
+    width:88px;height:88px;margin:0 auto 1.1rem;border-radius:50%;
+    display:grid;place-items:center;font-size:2.2rem;
+    background:radial-gradient(circle at 30% 25%, #e8324b, var(--red-dark));
+    box-shadow:0 12px 30px rgba(200,16,46,.4), inset 0 2px 6px rgba(255,255,255,.25);
+    animation:pop .5s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  @keyframes pop{from{transform:scale(.4) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  .sent h2{font-size:1.55rem}
+  .ticket{
+    margin:1.4rem auto 0;max-width:340px;border:1px dashed #c9c0a9;border-radius:12px;
+    padding:.9rem 1rem;background:#fdf8ec;text-align:left;
+  }
+  .ticket dt{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+  .ticket dd{margin:.15rem 0 .8rem;font-weight:700;color:var(--pine);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .ticket dd:last-child{margin-bottom:0}
+  .again{
+    margin-top:1.4rem;background:none;border:1px solid var(--pine);color:var(--pine);
+    font:inherit;font-weight:600;padding:.7rem 1.4rem;border-radius:999px;cursor:pointer;
+  }
+  .again:hover{background:rgba(15,61,46,.07)}
+  .workshop{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+  .stat{
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);
+    border-radius:16px;padding:1.3rem 1.1rem;text-align:center;backdrop-filter:blur(6px);
+  }
+  .stat .k{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#9fb0cc;margin-bottom:.5rem}
+  .stat .v{font-family:Georgia,serif;font-size:1.9rem;color:var(--gold);line-height:1}
+  .stat .v.open{color:#7ee2a8;font-size:1.35rem}
+  footer{
+    position:relative;z-index:1;text-align:center;padding:2.5rem 1.25rem 3rem;
+    font-size:.84rem;color:#8fa0bd;line-height:1.7;
+  }
+  footer strong{color:#c9d6ea;font-weight:600}
+  @media (max-width:720px){
+    .workshop{grid-template-columns:1fr}
+    .panel{padding:1.6rem 1.25rem}
+    .hero{min-height:82vh;padding-top:4rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Polo Norte · Oficina de Correspondencia</p>
+    <h1>Buzón de <span>Santa</span></h1>
+    <p class="lede">Escribe tu carta, séllala con un poco de magia y déjala volar. Los duendes la leen antes de Nochebuena.</p>
+    <a class="cta" href="#carta">Escribir mi carta</a>
+  </header>
+
+  <main>
+    <section class="card-wrap" id="carta">
+      <form class="panel" id="form" novalidate>
+        <h2>Tu carta al Polo Norte</h2>
+        <p class="sub">Cuéntale a Santa lo que deseas esta Navidad. Él lee todas, una por una.</p>
+
+        <label for="nombre">¿Cómo te llamas?</label>
+        <input id="nombre" name="nombre" type="text" required maxlength="60" autocomplete="name" placeholder="Tu nombre">
+
+        <label for="ciudad">¿Desde dónde escribes?</label>
+        <input id="ciudad" name="ciudad" type="text" maxlength="60" placeholder="Ciudad, país">
+
+        <label for="deseo">Tu deseo para esta Navidad</label>
+        <textarea id="deseo" name="deseo" required maxlength="600" placeholder="Querido Santa..."></textarea>
+        <span class="count" id="count">0 / 600</span>
+
+        <button type="submit">Sellar y enviar</button>
+        <p class="fine">Tu carta se sella en este dispositivo. Nada se envía a un servidor.</p>
+      </form>
+
+      <div class="panel sent" id="sent" hidden aria-live="polite">
+        <div class="seal" aria-hidden="true">✉️</div>
+        <h2>¡Carta sellada!</h2>
+        <p class="sub" id="sentMsg">Tu carta ya va camino al Polo Norte.</p>
+        <dl class="ticket">
+          <dt>Número de seguimiento</dt>
+          <dd id="tracking">—</dd>
+          <dt>Para</dt>
+          <dd id="dest">Santa Claus</dd>
+          <dt>Fecha de envío</dt>
+          <dd id="fecha">—</dd>
+        </dl>
+        <button type="button" class="again" id="again">Escribir otra carta</button>
+      </div>
+    </section>
+
+    <section class="workshop" aria-label="Estado del buzón">
+      <div class="stat">
+        <span class="k">Cartas selladas aquí</span>
+        <span class="v" id="statCartas">0</span>
+      </div>
+      <div class="stat">
+        <span class="k">Días para Navidad</span>
+        <span class="v" id="statDias">—</span>
+      </div>
+      <div class="stat">
+        <span class="k">Estado del buzón</span>
+        <span class="v open" id="statEstado">Abierto</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Buzón de Santa</strong> · Un rincón navideño hecho a mano para los 12 días con Gemini de Código Facilito, powered by Google.</p>
+    <p>Con cariño desde el Polo Norte 🎄</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- nieve ---------- */
+  var canvas = document.getElementById('snow');
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, flakes = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize(){
+    W = canvas.width = Math.floor(window.innerWidth * dpr);
+    H = canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+  }
+  function build(){
+    var n = Math.max(40, Math.min(150, Math.round(window.innerWidth / 10)));
+    flakes = [];
+    for (var i = 0; i < n; i++){
+      flakes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: (Math.random() * 1.5 + 0.7) * dpr,
+        vy: (Math.random() * 0.55 + 0.25) * dpr,
+        vx: (Math.random() - 0.5) * 0.5,
+        o: Math.random() * 0.55 + 0.25
+      });
+    }
+  }
+  function paint(){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.o + ')';
+      ctx.fill();
+    }
+  }
+  function tick(){
+    for (var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.y += f.vy;
+      f.x += f.vx;
+      if (f.y - f.r > H){ f.y = -f.r * 2; f.x = Math.random() * W; }
+      if (f.x < -10) f.x = W + 10;
+      if (f.x > W + 10) f.x = -10;
+    }
+    paint();
+    window.requestAnimationFrame(tick);
+  }
+  resize(); build();
+  if (reduce){ paint(); } else { tick(); }
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){ resize(); build(); if (reduce) paint(); }, 180);
+  });
+
+  /* ---------- días para Navidad ---------- */
+  function diasParaNavidad(){
+    var now = new Date();
+    var y = now.getFullYear();
+    var xmas = new Date(y, 11, 25, 0, 0, 0);
+    var hoy = new Date(y, now.getMonth(), now.getDate());
+    if (hoy > xmas) xmas = new Date(y + 1, 11, 25, 0, 0, 0);
+    return Math.round((xmas - hoy) / 86400000);
+  }
+  var d = diasParaNavidad();
+  document.getElementById('statDias').textContent = d === 0 ? '¡Hoy!' : d;
+
+  /* ---------- contador de cartas ---------- */
+  var KEY = 'buzon-santa-cartas';
+  function leerCartas(){
+    try { return parseInt(window.localStorage.getItem(KEY) || '0', 10) || 0; }
+    catch (e) { return 0; }
+  }
+  function guardarCartas(n){
+    try { window.localStorage.setItem(KEY, String(n)); } catch (e) {}
+  }
+  var cartas = leerCartas();
+  document.getElementById('statCartas').textContent = cartas;
+
+  /* ---------- formulario ---------- */
+  var form = document.getElementById('form');
+  var sent = document.getElementById('sent');
+  var deseo = document.getElementById('deseo');
+  var count = document.getElementById('count');
+
+  deseo.addEventListener('input', function(){
+    count.textContent = deseo.value.length + ' / 600';
+  });
+
+  function codigo(){
+    var n = Math.floor(Math.random() * 9000) + 1000;
+    return 'NP-' + new Date().getFullYear() + '-' + n;
+  }
+  function fechaLarga(){
+    try {
+      return new Date().toLocaleDateString('es-PE', { day: '2-digit', month: 'long', year: 'numeric' });
+    } catch (e) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+    var nombre = document.getElementById('nombre').value.trim();
+    var ciudad = document.getElementById('ciudad').value.trim();
+
+    document.getElementById('tracking').textContent = codigo();
+    document.getElementById('dest').textContent = nombre ? nombre + ', desde ' + (ciudad || 'algún lugar del mundo') : 'Santa Claus';
+    document.getElementById('fecha').textContent = fechaLarga();
+    document.getElementById('sentMsg').textContent =
+      (nombre ? nombre + ', t' : 'T') + 'u carta ya va camino al Polo Norte. Los duendes la leerán con calma antes de Nochebuena.';
+
+    cartas = cartas + 1;
+    guardarCartas(cartas);
+    document.getElementById('statCartas').textContent = cartas;
+
+    form.hidden = true;
+    sent.hidden = false;
+    sent.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  document.getElementById('again').addEventListener('click', function(){
+    form.reset();
+    count.textContent = '0 / 600';
+    sent.hidden = true;
+    form.hidden = false;
+    document.getElementById('nombre').focus();
+    form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+})();
+</script>
+</body>
+</html>
