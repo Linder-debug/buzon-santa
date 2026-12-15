@@ -17,6 +17,7 @@ cd "$DIR"
 
 
 
+
 cat > package.json <<'BUZON_EOF_PKG'
 {
   "name": "buzon-de-santa",
@@ -190,7 +191,9 @@ const servidor = http.createServer(async (req, res) => {
         }
       });
 
-      return responderJSON(res, 200, { respuesta: respuesta.text });
+      // El modelo a veces devuelve markdown (asteriscos); la página muestra texto plano.
+      const limpia = String(respuesta.text || '').replace(/\*/g, '').trim();
+      return responderJSON(res, 200, { respuesta: limpia });
     } catch (error) {
       console.error('Error generando la respuesta de Santa:', error);
       return responderJSON(res, 500, {
@@ -497,6 +500,7 @@ window.addEventListener('resize', () => { ajustar(); if (quieto) pintar(); });
 </body>
 </html>
 BUZON_EOF_HTML
+
 
 
 
